@@ -9,9 +9,10 @@ on:
 permissions:
   contents: read
 
-# Avoid spending runner capacity on duplicate push/PR validations for the same ref.
+# Use the source branch for PRs and the branch ref for pushes so both events
+# share one concurrency group for the same branch.
 concurrency:
-  group: scopx-build-validation-${{ github.ref }}
+  group: scopx-build-validation-${{ github.event.pull_request.head.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
