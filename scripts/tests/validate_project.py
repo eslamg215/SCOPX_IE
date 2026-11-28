@@ -521,7 +521,7 @@ if workflow_file.exists():
     check('dotnet publish src/SCOPX.Workstation/SCOPX.Workstation.csproj' in wf and '--runtime win-x64' in wf, 'CI publishes the Windows x64 workstation preview')
     check('Verify bundled offline demo in Windows publish output' in wf and 'DemoWeb/index.html' in wf and 'DemoWeb/app.js' in wf, 'CI verifies bundled offline demo assets before artifact upload')
     check('--self-contained true' in wf and 'PublishSingleFile=true' in wf, 'Windows preview is self-contained and single-file')
-    check('actions/upload-artifact@v4' in wf and 'retention-days: 7' in wf, 'CI uploads a short-retention preview artifact')
+    check('actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' in wf and 'retention-days: 7' in wf, 'CI pins the artifact upload action and uses short-retention preview artifacts')
 
 # Step 70 non-clinical recording lifecycle policy checks
 recording_policy=WORKSTATION/'Recording/RecordingLifecyclePolicy.cs'
