@@ -6,13 +6,15 @@
 - The Windows workstation opens the bundled offline demo through **Open Offline Demo**. The Android wrapper opens the same canonical demo assets; CI checks the Android bundle against the web source.
 - The offline demo supports synthetic patient/procedure/report workflows, local synthetic raster images, JSON export/import, versioned backups, confirmed reset, local-storage recovery, and offline shell caching.
 - Recent changes include Android WebView origin isolation, HTTPS API endpoint checks, browser keyboard navigation, and stricter local demo data validation.
-- Commit `299b8c0c26cee6ca1069cd167495c2425330cee2` passed GitHub Actions run [#1009](https://github.com/eslamg215/SCOPX_IE/actions/runs/46162705631): all four jobs passed, covering browser acceptance, Android APK build and asset integrity, API/Windows build and package checks, PostgreSQL migrations/grants/RLS, and API integration tests using the least-privilege runtime role.
+- Latest documentation commit `d0173c465b3540743e648bf00a9ac58e5090ec75` passed GitHub Actions run [#1014](https://github.com/eslamg215/SCOPX_IE/actions/runs/46164560102): all four jobs passed (browser/PWA acceptance, Android debug APK and asset integrity, API/Windows build and security tests, PostgreSQL migrations/grants/RLS and API integration). The downloadable preview packages were separately inspected from run [#1009](https://github.com/eslamg215/SCOPX_IE/actions/runs/46162705631); see [Step 104](docs/STEP-104-LATEST-GREEN-BUILD-VERIFICATION.md).
 - Android and Windows artifacts from run #1009 were downloaded and inspected; see [Step 104 latest build verification](docs/STEP-104-LATEST-GREEN-BUILD-VERIFICATION.md). Android is a debug preview APK and Windows is an unsigned ZIP preview.
 - Physical Android and Windows acceptance remains pending user-side testing; CI is not a substitute for device testing. See [Step 101 physical acceptance checklist](docs/STEP-101-POST-BUILD-PHYSICAL-ACCEPTANCE.md). Pull request #1 remains **draft and unmerged**. No production deployment, real patient data, clinical media routes, or real capture hardware are enabled.
 
 **Not production/clinical-ready:** physical Windows/Android device checks, real hardware adapter drivers, secure production storage and key management, operational malware scanning, retention/legal approvals, production backup/restore, clinical validation, and the pending global authentication audit-store policy approval remain outstanding.
 
 Medical endoscopy workflow, recording, reporting, and AI-assisted tools. This scaffold is for development only and is **not** clinically validated or suitable for production patient data.
+
+> **Reading this README:** The milestone notes below are historical, chronological records. Earlier statements such as “not implemented,” “design-only,” or “pending” describe the state at those earlier steps and may have been superseded. For the current verified delivery state, use the status section above and the linked Step 101/104 reports. CI success does not mean physical-device acceptance or clinical/production readiness.
 
 ## Initial stack (provisional)
 - Backend API: ASP.NET Core on .NET 10 LTS
