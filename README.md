@@ -1,12 +1,13 @@
 # SCOPX.I.E — Project Bootstrap
 
-## Current delivery status — 27 November 2026
+## Current delivery status — 28 November 2026
 
 - The project branch contains a Windows x64 workstation preview, Android debug APK preview, and a responsive offline web demo.
 - The Windows workstation opens the bundled offline demo through **Open Offline Demo**. The Android wrapper opens the same canonical demo assets; CI checks the Android bundle against the web source.
 - The offline demo supports synthetic patient/procedure/report workflows, local synthetic raster images, JSON export/import, versioned backups, confirmed reset, local-storage recovery, and offline shell caching.
 - Recent changes include Android WebView origin isolation, HTTPS API endpoint checks, browser keyboard navigation, and stricter local demo data validation.
-- Latest branch revision `fed3e276a4ac1a01336b97a54952df9097f15e8f` passed GitHub Actions run [#1003](https://github.com/eslamg215/SCOPX_IE/actions/runs/46023925415): browser acceptance, Android debug APK build and asset-integrity check, API/Windows build and package checks, and PostgreSQL migrations/grants/RLS plus API integration tests.
+- Branch revision `9cba101bd0647ad329010851d1d5c65d878f4719` passed GitHub Actions run [#1006](https://github.com/eslamg215/SCOPX_IE/actions/runs/46024553449): all four jobs passed, covering browser acceptance, Android APK build and six-asset integrity, API/Windows build and package checks, PostgreSQL migrations/grants/RLS, and API integration tests using the least-privilege runtime role.
+- The Android debug APK and Windows x64 preview ZIP from run #1006 were downloaded and inspected; see [Step 103 package audit](docs/STEP-103-PREVIEW-PACKAGE-AUDIT.md). The Android build is a debug preview and the Windows package is unsigned.
 - Physical Android and Windows acceptance remains pending user-side testing; CI is not a substitute for device testing. See [Step 101 physical acceptance checklist](docs/STEP-101-POST-BUILD-PHYSICAL-ACCEPTANCE.md). Pull request #1 remains **draft and unmerged**. No production deployment, real patient data, clinical media routes, or real capture hardware are enabled.
 
 **Not production/clinical-ready:** physical Windows/Android device checks, real hardware adapter drivers, secure production storage and key management, operational malware scanning, retention/legal approvals, production backup/restore, clinical validation, and the pending global authentication audit-store policy approval remain outstanding.
