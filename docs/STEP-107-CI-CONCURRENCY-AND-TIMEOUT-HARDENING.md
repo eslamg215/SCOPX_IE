@@ -2,14 +2,15 @@
 
 **Date:** 28 November 2026  
 **Branch:** `fix/database-runtime-security`  
-**Implementation commit:** `2f93e791ffacdb40357524fe20b928ccd345e4b9`
+**Initial implementation commit:** `2f93e791ffacdb40357524fe20b928ccd345e4b9`  
+**Concurrency-key correction commit:** `5d55ac4de94ed642f862e58af4c8482145c1fe5e`
 
 ## Changes
 
 Updated `.github/workflows/build-validation.yml`:
 
-- Added a workflow concurrency group scoped to the Git ref.
-- Enabled cancellation of superseded in-progress runs for the same ref, reducing duplicate runner usage when both push and pull-request events validate the same branch.
+- Added a workflow concurrency group keyed by the source branch: pull requests use `github.event.pull_request.head.ref`, while pushes use `github.ref`. This lets push and pull-request events for the same branch share a concurrency group.
+- Enabled cancellation of superseded in-progress runs for that source branch.
 - Added explicit job timeouts:
   - Windows/API workstation build: 35 minutes.
   - Android preview build: 25 minutes.
@@ -20,11 +21,11 @@ Updated `.github/workflows/build-validation.yml`:
 
 ## Expected behavior
 
-A newer validation run for the same Git ref may cancel an older in-progress run. A timed-out job fails visibly rather than consuming a runner indefinitely. These controls do not change application runtime behavior or enable any clinical capability.
+A newer validation run for the same source branch may cancel an older in-progress run, including a run triggered by the other event type. A timed-out job fails visibly rather than consuming a runner indefinitely. These controls do not change application runtime behavior or enable any clinical capability.
 
 ## Validation
 
-The workflow change is committed. GitHub Actions must complete on this commit before this step is marked CI-verified. Review all four job conclusions in the run linked from the repository Actions tab.
+The workflow changes are committed. GitHub Actions must complete on the latest commit before this step is marked CI-verified. Review all four job conclusions in the latest run linked from the repository Actions tab. Superseded runs ending as cancelled are expected; only the newest run for the final commit is the acceptance result.
 
 ## Boundaries
 
